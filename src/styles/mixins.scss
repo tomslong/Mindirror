@@ -1,0 +1,198 @@
+// ============================================
+// 心镜Lab - 通用Mixins
+// ============================================
+
+// 导入变量
+@import './variables.scss';
+
+// 清除浮动
+@mixin clearfix {
+  &::after {
+    content: '';
+    display: table;
+    clear: both;
+  }
+}
+
+// 文本溢出省略
+@mixin text-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// 多行文本溢出
+@mixin text-ellipsis-multiline($lines: 2) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// Flex居中
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// Flex布局
+@mixin flex($direction: row, $justify: flex-start, $align: stretch) {
+  display: flex;
+  flex-direction: $direction;
+  justify-content: $justify;
+  align-items: $align;
+}
+
+// 绝对定位居中
+@mixin absolute-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+// 全屏覆盖
+@mixin fullscreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+// 玻璃态效果
+@mixin glass-effect($opacity: 0.95) {
+  background: rgba(255, 255, 255, $opacity);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+// 镜面反射效果（呼应"心镜"主题）
+@mixin mirror-effect {
+  position: relative;
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 50%;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.4) 0%,
+      transparent 100%
+    );
+    border-radius: inherit;
+    pointer-events: none;
+  }
+}
+
+// 温馨光晕效果
+@mixin warm-glow($color: $primary, $size: 20px) {
+  position: relative;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -$size;
+    background: radial-gradient(
+      circle,
+      rgba($color, 0.2) 0%,
+      transparent 70%
+    );
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -1;
+  }
+}
+
+// 按钮基础样式
+@mixin button-base {
+  padding: 14px 28px;
+  border-radius: $radius-2xl;
+  font-size: $font-size-base;
+  font-weight: $font-weight-semibold;
+  border: none;
+  cursor: pointer;
+  transition: all $transition-base;
+  box-shadow: $shadow-glow;
+
+  &:active {
+    transform: scale(0.96);
+    box-shadow: $shadow-md;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    background: $text-tertiary;
+    cursor: not-allowed;
+  }
+}
+
+// 主按钮
+@mixin button-primary {
+  @include button-base;
+  background: $gradient-primary;
+  color: #fff;
+
+  &:hover:not(:disabled) {
+    box-shadow: 0 6px 28px rgba(232, 180, 184, 0.5);
+  }
+}
+
+// 次按钮
+@mixin button-secondary {
+  @include button-base;
+  background: #fff;
+  color: $primary-dark;
+  box-shadow: $shadow-md;
+}
+
+// 卡片基础样式
+@mixin card-base {
+  background: #fff;
+  border-radius: $radius-xl;
+  padding: $spacing-lg;
+  box-shadow: $shadow-md;
+  transition: all $transition-base;
+
+  &:active {
+    transform: translateY(-2px);
+    box-shadow: $shadow-lg;
+  }
+}
+
+// 神秘背景（带星轨效果）
+@mixin mystical-bg {
+  background:
+    radial-gradient(circle at 20% 30%, rgba(232, 180, 184, 0.2) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(124, 185, 184, 0.15) 0%, transparent 50%),
+    $gradient-rose;
+}
+
+// 响应式断点
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == 'small' {
+    @media (max-width: 640px) {
+      @content;
+    }
+  } @else if $breakpoint == 'medium' {
+    @media (max-width: 768px) {
+      @content;
+    }
+  } @else if $breakpoint == 'large' {
+    @media (max-width: 1024px) {
+      @content;
+    }
+  }
+}
+
+// 安全区域适配（刘海屏）
+@mixin safe-area($property: padding, $direction: bottom) {
+  @if $direction == 'bottom' {
+    #{$property}-bottom: calc(#{$spacing-md} + env(safe-area-inset-bottom));
+  } @else if $direction == 'top' {
+    #{$property}-top: calc(#{$spacing-md} + env(safe-area-inset-top));
+  }
+}

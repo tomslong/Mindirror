@@ -1,0 +1,177 @@
+@import './styles/variables.scss';
+@import './styles/mixins.scss';
+@import './styles/animations.scss';
+
+// ============================================
+// 主题系统 - CSS变量
+// ============================================
+
+:root {
+  // 默认日间主题
+  --bg-primary: #{$bg-warm};
+  --bg-card: #FFFFFF;
+  --bg-secondary: #{$bg-cream};
+  --text-primary: #{$text-primary};
+  --text-secondary: #{$text-secondary};
+  --text-tertiary: #{$text-tertiary};
+  --accent-color: #{$primary};
+  --accent-light: #{$primary-light};
+  --accent-dark: #{$primary-dark};
+  --gradient-mystical: #{$gradient-rose};
+  --gradient-primary: #{$gradient-primary};
+}
+
+[data-theme='night'] {
+  // 夜间主题
+  --bg-primary: #{$night-bg-dark};
+  --bg-card: #{$night-bg-card};
+  --bg-secondary: #1A1A2E;
+  --text-primary: #{$night-text-primary};
+  --text-secondary: #{$night-text-secondary};
+  --text-tertiary: #666666;
+  --accent-color: #{$night-accent};
+  --accent-light: #{$night-accent-glow};
+  --accent-dark: #8A6A5A;
+  --gradient-mystical: #{$night-stardust};
+  --gradient-primary: #{$night-gradient-primary};
+}
+
+// ============================================
+// 全局重置
+// ============================================
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+page {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+               'Helvetica Neue', Arial, 'PingFang SC', 'Hiragino Sans GB',
+               'Microsoft YaHei', sans-serif;
+  font-size: $font-size-base;
+  line-height: $line-height-base;
+  color: $text-primary;
+  background: $bg-warm;
+}
+
+// 通用类
+.text-primary {
+  color: $text-primary;
+}
+
+.text-secondary {
+  color: $text-secondary;
+}
+
+.text-tertiary {
+  color: $text-tertiary;
+}
+
+.bg-primary {
+  background: $primary;
+}
+
+.bg-white {
+  background: #fff;
+}
+
+// 间距工具类
+.mt-xs { margin-top: $spacing-xs; }
+.mt-sm { margin-top: $spacing-sm; }
+.mt-md { margin-top: $spacing-md; }
+.mt-lg { margin-top: $spacing-lg; }
+.mt-xl { margin-top: $spacing-xl; }
+
+.mb-xs { margin-bottom: $spacing-xs; }
+.mb-sm { margin-bottom: $spacing-sm; }
+.mb-md { margin-bottom: $spacing-md; }
+.mb-lg { margin-bottom: $spacing-lg; }
+.mb-xl { margin-bottom: $spacing-xl; }
+
+.pt-xs { padding-top: $spacing-xs; }
+.pt-sm { padding-top: $spacing-sm; }
+.pt-md { padding-top: $spacing-md; }
+.pt-lg { padding-top: $spacing-lg; }
+.pt-xl { padding-top: $spacing-xl; }
+
+.pb-xs { padding-bottom: $spacing-xs; }
+.pb-sm { padding-bottom: $spacing-sm; }
+.pb-md { padding-bottom: $spacing-md; }
+.pb-lg { padding-bottom: $spacing-lg; }
+.pb-xl { padding-bottom: $spacing-xl; }
+
+// Flex工具类
+.flex { display: flex; }
+.flex-center { @include flex-center; }
+.flex-column { flex-direction: column; }
+.flex-1 { flex: 1; }
+
+// 文本对齐
+.text-left { text-align: left; }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+
+// 字体大小
+.text-xs { font-size: $font-size-xs; }
+.text-sm { font-size: $font-size-sm; }
+.text-base { font-size: $font-size-base; }
+.text-lg { font-size: $font-size-lg; }
+.text-xl { font-size: $font-size-h3; }
+
+// 字重
+.font-normal { font-weight: $font-weight-regular; }
+.font-medium { font-weight: $font-weight-medium; }
+.font-semibold { font-weight: $font-weight-semibold; }
+.font-bold { font-weight: $font-weight-bold; }
+
+// 圆角
+.rounded-sm { border-radius: $radius-sm; }
+.rounded-md { border-radius: $radius-md; }
+.rounded-lg { border-radius: $radius-lg; }
+.rounded-xl { border-radius: $radius-xl; }
+.rounded-full { border-radius: $radius-full; }
+
+// 阴影
+.shadow-sm { box-shadow: $shadow-sm; }
+.shadow-md { box-shadow: $shadow-md; }
+.shadow-lg { box-shadow: $shadow-lg; }
+
+// 过渡
+.transition { transition: all $transition-base; }
+
+// 按钮重置
+button {
+  border: none;
+  outline: none;
+  background: none;
+  padding: 0;
+  margin: 0;
+  font-family: inherit;
+}
+
+// 输入框重置
+input, textarea {
+  outline: none;
+  border: none;
+  font-family: inherit;
+}
+
+// 滚动条美化（Webkit）
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(232, 180, 184, 0.3);
+  border-radius: 3px;
+
+  &:hover {
+    background: rgba(232, 180, 184, 0.5);
+  }
+}

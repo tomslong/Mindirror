@@ -1,0 +1,224 @@
+@import '../../styles/variables.scss';
+@import '../../styles/mixins.scss';
+@import '../../styles/animations.scss';
+
+.cards-page {
+  min-height: 100vh;
+  background: var(--bg-primary);
+  padding: $spacing-lg;
+  padding-bottom: 50px; // 为 TabBar 留出空间
+  transition: background 0.5s ease;
+}
+
+.header {
+  text-align: center;
+  padding: 40px 0;
+  color: var(--text-primary);
+
+  .title {
+    display: block;
+    font-size: $font-size-h1;
+    font-weight: $font-weight-bold;
+    color: var(--accent-dark);
+    margin-bottom: $spacing-sm;
+    @include animation-fadeInUp(0.4s, 0.1s);
+  }
+
+  .subtitle {
+    display: block;
+    font-size: $font-size-sm;
+    color: var(--text-secondary);
+    font-weight: $font-weight-medium;
+    @include animation-fadeInUp(0.4s, 0.2s);
+  }
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px $spacing-lg;
+  @include animation-fadeIn(0.6s);
+
+  .empty-icon {
+    font-size: 64px;
+    margin-bottom: $spacing-lg;
+    filter: drop-shadow(0 4px 12px rgba(232, 180, 184, 0.3));
+    @include animation-float(4s);
+  }
+
+  .empty-title {
+    font-size: $font-size-h3;
+    font-weight: $font-weight-semibold;
+    color: var(--accent-dark);
+    margin-bottom: $spacing-sm;
+  }
+
+  .empty-desc {
+    font-size: $font-size-base;
+    color: var(--text-secondary);
+    margin-bottom: $spacing-xl;
+    text-align: center;
+    line-height: $line-height-base;
+  }
+
+  .start-btn {
+    @include button-primary;
+    padding: 14px $spacing-2xl;
+  }
+}
+
+.cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.card {
+  @include glass-effect(0.95);
+  border-radius: $radius-xl;
+  padding: $spacing-lg;
+  box-shadow: $shadow-lg;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  @include animation-fadeInUp(0.5s);
+  transition: all $transition-base;
+  background: var(--bg-card);
+
+  &:active {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(232, 180, 184, 0.25);
+  }
+
+  &-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: $spacing-md;
+  }
+
+  &-animal {
+    font-size: $font-size-h2;
+    font-weight: $font-weight-semibold;
+    color: var(--accent-dark);
+    letter-spacing: 0.5px;
+  }
+
+  &-date {
+    font-size: $font-size-xs;
+    color: var(--text-tertiary);
+    padding: 4px 10px;
+    background: var(--bg-secondary);
+    border-radius: $radius-sm;
+  }
+
+  &-keywords {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-sm;
+    margin-bottom: $spacing-md;
+  }
+
+  &-description {
+    margin-bottom: $spacing-md;
+
+    text {
+      font-size: $font-size-sm;
+      line-height: $line-height-relaxed;
+      color: var(--text-secondary);
+    }
+  }
+
+  &-actions {
+    display: flex;
+    gap: $spacing-sm;
+  }
+}
+
+.keyword-tag {
+  padding: $spacing-sm $spacing-md;
+  background: var(--gradient-mystical);
+  border-radius: $radius-lg;
+  border: 1px solid rgba(232, 180, 184, 0.3);
+
+  text {
+    font-size: $font-size-xs;
+    color: var(--accent-dark);
+    font-weight: $font-weight-medium;
+  }
+}
+
+.unlock-btn {
+  flex: 1;
+  @include button-primary;
+  padding: $spacing-md;
+  font-size: $font-size-sm;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity $transition-base;
+  }
+
+  &:active::before {
+    opacity: 1;
+  }
+}
+
+.new-test-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.3);
+  border: 2px dashed rgba(232, 180, 184, 0.5);
+  border-radius: $radius-xl;
+  padding: $spacing-2xl $spacing-lg;
+  cursor: pointer;
+  transition: all $transition-base;
+  @include animation-fadeInUp(0.5s, 0.3s);
+
+  &:active {
+    background: rgba(255, 255, 255, 0.5);
+    border-color: var(--accent-color);
+    transform: scale(0.98);
+  }
+
+  .plus-icon {
+    font-size: 48px;
+    color: var(--accent-color);
+    margin-bottom: $spacing-sm;
+    @include animation-pulse(3s);
+  }
+
+  .new-test-text {
+    font-size: $font-size-base;
+    color: var(--accent-dark);
+    font-weight: $font-weight-medium;
+  }
+}
+
+// 夜间主题特殊效果
+.theme-night {
+  .card {
+    border: 1px solid rgba(184, 155, 143, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+
+    &:active {
+      box-shadow: 0 12px 40px rgba(184, 155, 143, 0.2);
+    }
+  }
+
+  .new-test-card {
+    background: rgba(26, 26, 46, 0.3);
+    border-color: rgba(184, 155, 143, 0.3);
+  }
+}

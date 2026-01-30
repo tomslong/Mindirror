@@ -1,0 +1,217 @@
+@import '../../styles/variables.scss';
+@import '../../styles/mixins.scss';
+@import '../../styles/animations.scss';
+
+.profile-page {
+  min-height: 100vh;
+  background: var(--bg-primary);
+  padding-bottom: 50px; // 为 TabBar 留出空间
+  transition: background 0.5s ease;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 0;
+  background: var(--gradient-mystical);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    animation: rotate 30s linear infinite;
+  }
+}
+
+.avatar {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  @include flex-center;
+  margin-bottom: 12px;
+  box-shadow: $shadow-lg;
+  z-index: 1;
+  @include warm-glow(var(--acceitemnt-color), 15px);
+
+  &-text {
+    font-size: 24px;
+    color: var(--accent-color);
+    font-weight: $font-weight-bold;
+  }
+}
+
+.username {
+  position: relative;
+  font-size: 16px;
+  color: var(--accent-dark);
+  font-weight: $font-weight-medium;
+  z-index: 1;
+}
+
+.stats-section {
+  position: relative;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background: var(--bg-card);
+  margin: -20px $spacing-md $spacing-md;
+  padding: $spacing-lg 0;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-md;
+  z-index: 2;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+
+  .value {
+    font-size: 22px;
+    font-weight: $font-weight-bold;
+    color: var(--accent-color);
+    margin-bottom: 4px;
+  }
+
+  .label {
+    font-size: 11px;
+    color: var(--text-secondary);
+  }
+}
+
+.stat-divider {
+  width: 1px;
+  height: 40px;
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.menu-section {
+  background: var(--bg-card);
+  margin: 0 $spacing-md $spacing-md;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  box-shadow: $shadow-sm;
+}
+
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing-md;
+  transition: background $transition-fast;
+
+  &:active {
+    background: var(--bg-secondary);
+  }
+
+  &:not(:last-child) {
+    border-bottom: 1px solid var(--bg-secondary);
+  }
+
+  .label {
+    font-size: 12px;
+    color: var(--text-primary);
+    font-weight: $font-weight-medium;
+  }
+
+  .arrow {
+    font-size: 12px;
+    color: var(--text-tertiary);
+  }
+}
+
+.vip-section {
+  padding: 0 $spacing-md;
+  margin-bottom: $spacing-md;
+}
+
+.vip-card {
+  position: relative;
+  background: var(--gradient-mystical);
+  border-radius: $radius-xl;
+  padding: 28px;
+  text-align: center;
+  border: 1px solid rgba(232, 180, 184, 0.3);
+  box-shadow: $shadow-lg;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: radial-gradient(circle at 20% 30%, rgba(232, 180, 184, 0.1) 1px, transparent 1px),
+                      radial-gradient(circle at 80% 70%, rgba(124, 185, 184, 0.08) 1px, transparent 1px);
+    background-size: 20px 20px, 25px 25px;
+    opacity: 0.5;
+  }
+
+  .title {
+    position: relative;
+    display: block;
+    font-size: 16px;
+    font-weight: $font-weight-semibold;
+    color: var(--accent-dark);
+    margin-bottom: $spacing-sm;
+  }
+
+  .desc {
+    position: relative;
+    display: block;
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: $spacing-lg;
+    line-height: $line-height-base;
+  }
+}
+
+.vip-btn {
+  position: relative;
+  width: 100%;
+  @include button-primary;
+  padding: 14px;
+  font-size: 14px;
+}
+
+.footer {
+  padding: $spacing-lg;
+  text-align: center;
+
+  &-text {
+    font-size: $font-size-xs;
+    color: var(--text-tertiary);
+    line-height: $line-height-base;
+  }
+}
+
+// 夜间主题特殊效果
+.theme-night {
+  .stats-section {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  }
+
+  .menu-section {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  }
+
+  .vip-card {
+    border: 1px solid rgba(184, 155, 143, 0.3);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  }
+
+  .stat-divider {
+    background: rgba(255, 255, 255, 0.06);
+  }
+}

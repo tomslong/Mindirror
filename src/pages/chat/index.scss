@@ -1,0 +1,169 @@
+@import '../../styles/variables.scss';
+@import '../../styles/mixins.scss';
+@import '../../styles/animations.scss';
+
+.chat-page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-primary);
+  transition: background 0.5s ease;
+  padding-bottom: 50px; // 为 TabBar 留出空间
+}
+
+.chat-container {
+  flex: 1;
+  overflow: hidden;
+}
+
+.message-list {
+  height: 100%;
+  padding: $spacing-lg;
+}
+
+.message {
+  display: flex;
+  margin-bottom: $spacing-lg;
+  @include animation-fadeInUp;
+
+  &.user {
+    justify-content: flex-end;
+
+    .bubble {
+      background: var(--gradient-primary);
+      color: #FDF8F8;
+      border-radius: $radius-2xl $radius-2xl $radius-sm $radius-2xl;
+      box-shadow: $shadow-md;
+    }
+  }
+
+  &.ai {
+    justify-content: flex-start;
+    gap: $spacing-sm;
+
+    .bubble {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border-radius: $radius-2xl $radius-2xl $radius-2xl $radius-sm;
+      box-shadow: $shadow-sm;
+      @include mirror-effect;
+    }
+  }
+}
+
+.ai-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--gradient-mystical);
+  @include flex-center;
+  flex-shrink: 0;
+  box-shadow: $shadow-md;
+  transition: all 0.3s ease;
+
+  .avatar-icon {
+    font-size: 20px;
+
+    &.pulsing {
+      @include animation-pulse(2s);
+    }
+  }
+}
+
+.bubble {
+  max-width: 70%;
+  padding: 12px $spacing-md;
+  font-size: $font-size-base;
+  line-height: $line-height-base;
+  word-wrap: break-word;
+  transition: background 0.3s ease, color 0.3s ease;
+
+  &.typing {
+    opacity: 0.8;
+  }
+}
+
+.typing-indicator {
+  display: flex;
+  gap: 6px;
+  padding: 8px 0;
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-color);
+    animation: typing 1.4s ease-in-out infinite;
+
+    &:nth-child(1) {
+      animation-delay: 0s;
+    }
+
+    &:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    &:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+  }
+}
+
+.input-area {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  padding: $spacing-md $spacing-lg;
+  background: var(--bg-card);
+  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.03);
+  transition: background 0.3s ease;
+  @include safe-area(padding, bottom);
+}
+
+.input {
+  flex: 1;
+  height: 44px;
+  padding: 0 $spacing-md;
+  background: var(--bg-primary);
+  border-radius: $radius-full;
+  font-size: $font-size-base;
+  border: 1.5px solid transparent;
+  transition: all $transition-base;
+  color: var(--text-primary);
+  line-height: 44px;
+
+  &:focus {
+    border-color: var(--accent-light);
+    background: var(--bg-card);
+  }
+
+  .placeholder {
+    color: var(--text-tertiary);
+  }
+}
+
+.send-btn {
+  @include button-primary;
+  height: 44px;
+  padding: 0 $spacing-lg;
+  min-width: 70px;
+  max-width: 80px;
+  flex-shrink: 0;
+  font-size: 14px;
+}
+
+// 夜间主题特殊效果
+.theme-night {
+  .input-area {
+    box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.3);
+    border-top: 1px solid rgba(184, 155, 143, 0.1);
+  }
+
+  .message.ai .bubble {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  }
+
+  .ai-avatar {
+    box-shadow: 0 4px 16px rgba(184, 155, 143, 0.3);
+  }
+}
